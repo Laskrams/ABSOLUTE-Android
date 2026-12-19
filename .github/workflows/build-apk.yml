@@ -42,7 +42,15 @@ jobs:
             -v "$GITHUB_WORKSPACE:/home/user/hostcwd" \
             -v "$HOME/.buildozer:/home/user/.buildozer" \
             absolute-buildozer android debug
-
+          
+      - name: Inspect Android SDK
+        if: always()
+        run: |
+          echo "Recherche de sdkmanager..."
+          find "$HOME/.buildozer/android/platform/android-sdk" \
+            -name sdkmanager -type f 2>/dev/null || true
+          echo "Contenu du dossier SDK..."
+          ls -la "$HOME/.buildozer/android/platform/android-sdk" || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
