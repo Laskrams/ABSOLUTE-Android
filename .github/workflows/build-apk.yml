@@ -20,15 +20,25 @@ jobs:
           docker image inspect absolute-buildozer \
             --format 'User={{.Config.User}} Entrypoint={{json .Config.Entrypoint}} Cmd={{json .Config.Cmd}}'
 
+
       - name: Build APK with Buildozer
         run: |
-          mkdir -p "$HOME/.buildozer"
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+
+          mkdir -p "$SDK/licenses"
+
+          printf '%s\n' \
+            '8933bad161af4178b1185d1a37fbf41ea5269c55' \
+            'd56f5187479451eabf01fb78af6dfcb131a6481e' \
+            '24333f8a63b6825ea9c5514f83c2829b004d1fee' \
+            > "$SDK/licenses/android-sdk-license"
 
           docker run --rm \
             -w /home/user/hostcwd \
             -v "$GITHUB_WORKSPACE:/home/user/hostcwd" \
             -v "$HOME/.buildozer:/home/user/.buildozer" \
             absolute-buildozer android debug
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
