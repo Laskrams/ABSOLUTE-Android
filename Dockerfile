@@ -28,3 +28,4 @@ RUN mkdir -p /opt/android-sdk/licenses && \
     > /opt/android-sdk/licenses/android-sdk-license
 
 USER user
+RUN cat /etc/passwd
