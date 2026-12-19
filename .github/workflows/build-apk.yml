@@ -18,7 +18,7 @@ jobs:
         run: |
           mkdir -p "$HOME/.buildozer"
           docker run --rm \
-            -v "$GITHUB_WORKSPACE:/home/user/hostcwd" \
+            -v "$GITHUB_WORKSPACE:/home/buildozer/hostcwd" \
             -v "$HOME/.buildozer:/home/user/.buildozer" \
             absolute-buildozer android debug
 
