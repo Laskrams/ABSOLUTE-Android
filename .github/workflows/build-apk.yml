@@ -13,4 +13,4 @@ jobs:
       - name: Check Buildozer
         uses: docker://ghcr.io/kivy/buildozer:latest
         with:
-          args: pip show buildozer
+          args: --version
