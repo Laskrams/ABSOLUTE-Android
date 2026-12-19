@@ -29,9 +29,4 @@ RUN mkdir -p /opt/android-sdk/licenses && \
 
 USER root
 
-RUN id user >/dev/null 2>&1 || \
-    useradd --uid 1000 --home-dir /home/user --no-create-home --shell /bin/bash user
-
-RUN chown -R user:user /home/user
-
-USER user
+RUN cat /etc/passwd && id -u 1000
