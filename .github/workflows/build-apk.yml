@@ -1,0 +1,21 @@
+name: Build ABSOLUTE APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build APK with Buildozer
+        uses: docker://ghcr.io/kivy/buildozer:latest
+        with:
+          args: buildozer android debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: absolute-debug-apk
+          path: bin/*.apk
+          if-no-files-found: error
