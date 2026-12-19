@@ -20,7 +20,11 @@ jobs:
           docker image inspect absolute-buildozer \
             --format 'User={{.Config.User}} Entrypoint={{json .Config.Entrypoint}} Cmd={{json .Config.Cmd}}'
 
-
+      - name: Inspect Android SDK
+        run: |
+          find "$HOME/.buildozer/android/platform/android-sdk" \
+            -name sdkmanager -type f 2>/dev/null || true
+      
       - name: Build APK with Buildozer
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
