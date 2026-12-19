@@ -12,7 +12,7 @@ jobs:
       - name: Build APK with Buildozer
         uses: docker://ghcr.io/kivy/buildozer:latest
         with:
-          args: buildozer android debug
+          args: android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
