@@ -21,8 +21,12 @@ jobs:
       - name: Build APK with Buildozer
         run: |
           mkdir -p "$HOME/.buildozer"
+
           docker run --rm \
-            -v "$GITHUB_WORKSPACE:/home/buildozer/hostcwd" \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/home/user \
+            -w /home/user/hostcwd \
+            -v "$GITHUB_WORKSPACE:/home/user/hostcwd" \
             -v "$HOME/.buildozer:/home/user/.buildozer" \
             absolute-buildozer android debug
 
