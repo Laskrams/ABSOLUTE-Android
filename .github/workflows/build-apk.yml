@@ -1,4 +1,4 @@
-name: Build ABSOLUTE APK
+name: Check Buildozer version
 
 on:
   workflow_dispatch:
@@ -9,13 +9,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Build APK with Buildozer
+
+      - name: Check Buildozer
         uses: docker://ghcr.io/kivy/buildozer:latest
         with:
-          args: android debug
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: absolute-debug-apk
-          path: bin/*.apk
-          if-no-files-found: error
+          args: pip show buildozer
