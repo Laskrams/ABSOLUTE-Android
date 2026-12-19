@@ -1,4 +1,5 @@
-name: Check Buildozer version
+
+name: Build ABSOLUTE APK
 
 on:
   workflow_dispatch:
@@ -6,11 +7,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Buildozer
-        uses: docker://ghcr.io/kivy/buildozer:latest
+      - name: Build patched Docker image
+        run: docker build -t absolute-buildozer .
+
+      - name: Build APK with Buildozer
+        run: |
+          mkdir -p "$HOME/.buildozer"
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/home/user/hostcwd" \
+            -v "$HOME/.buildozer:/home/user/.buildozer" \
+            absolute-buildozer android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          args: --version
+          name: absolute-debug-apk
+          path: bin/*.apk
+          if-no-files-found: error
