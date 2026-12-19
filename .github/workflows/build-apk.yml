@@ -1,3 +1,4 @@
+
 name: Build ABSOLUTE APK
 
 on:
@@ -19,22 +20,11 @@ jobs:
           docker image inspect absolute-buildozer \
             --format 'User={{.Config.User}} Entrypoint={{json .Config.Entrypoint}} Cmd={{json .Config.Cmd}}'
 
-      - name: Inspect Docker startup
-        run: |
-          docker image inspect absolute-buildozer \
-            --format 'User={{.Config.User}} Entrypoint={{json .Config.Entrypoint}} Cmd={{json .Config.Cmd}}'
-
-      - name: Inspect Docker user
-        run: |
-          docker run --rm --entrypoint sh absolute-buildozer -c "whoami; id; cat /etc/passwd"
-
       - name: Build APK with Buildozer
         run: |
           mkdir -p "$HOME/.buildozer"
 
           docker run --rm \
-            --user "$(id -u):$(id -g)" \
-            -e HOME=/home/user \
             -w /home/user/hostcwd \
             -v "$GITHUB_WORKSPACE:/home/user/hostcwd" \
             -v "$HOME/.buildozer:/home/user/.buildozer" \
