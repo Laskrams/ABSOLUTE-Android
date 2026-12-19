@@ -27,5 +27,5 @@ RUN mkdir -p /opt/android-sdk/licenses && \
     '24333f8a63b6825ea9c5514f83c2829b004d1fee' \
     > /opt/android-sdk/licenses/android-sdk-license
 
-USER user
+USER root
 RUN cat /etc/passwd
