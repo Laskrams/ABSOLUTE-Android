@@ -15,8 +15,16 @@ new = """            parsed_version = parse(version)
                 build_tools_versions.append(parsed_version)"""
 
 if old not in source:
-    raise SystemExit("Erreur : code Buildozer inattendu, correction non appliquee.")
+    raise SystemExit("Buildozer source not found")
 
 path.write_text(source.replace(old, new, 1))
-print("Correction Buildozer appliquee.")
 PY
+
+RUN mkdir -p /opt/android-sdk/licenses && \
+    printf '%s\n' \
+    '8933bad161af4178b1185d1a37fbf41ea5269c55' \
+    'd56f5187479451eabf01fb78af6dfcb131a6481e' \
+    '24333f8a63b6825ea9c5514f83c2829b004d1fee' \
+    > /opt/android-sdk/licenses/android-sdk-license
+
+USER user
