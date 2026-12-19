@@ -14,6 +14,11 @@ jobs:
       - name: Build patched Docker image
         run: docker build -t absolute-buildozer .
 
+      - name: Inspect Docker startup
+        run: |
+          docker image inspect absolute-buildozer \
+            --format 'User={{.Config.User}} Entrypoint={{json .Config.Entrypoint}} Cmd={{json .Config.Cmd}}'
+
       - name: Inspect Docker user
         run: |
           docker run --rm --entrypoint sh absolute-buildozer -c "whoami; id; cat /etc/passwd"
