@@ -16,7 +16,7 @@ jobs:
 
       - name: Check Docker Python versions
         run: |
-          docker run --rm absolute-buildozer sh -c '
+          docker run --rm --entrypoint /bin/sh absolute-buildozer -c '
             python3 --version
             pip --version
             python3 -m pip show buildozer | grep -E "Name|Version"
