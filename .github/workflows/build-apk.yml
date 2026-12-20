@@ -1,3 +1,4 @@
+
 name: Build ABSOLUTE APK
 
 on:
@@ -17,6 +18,8 @@ jobs:
       - name: Build APK with Buildozer
         run: |
           rm -rf "$HOME/.buildozer/android/platform/android-sdk"
+
+          rm -rf -- "$GITHUB_WORKSPACE/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv"
 
           docker run --rm \
             -w /home/user/hostcwd \
