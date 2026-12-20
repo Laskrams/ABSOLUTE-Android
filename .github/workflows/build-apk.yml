@@ -16,11 +16,33 @@ jobs:
 
       - name: Check Docker Python versions
         run: |
-          docker run --rm --entrypoint /bin/sh absolute-buildozer -c '
-            python3 --version
-            pip --version
-            python3 -m pip show buildozer | grep -E "Name|Version"
-          '
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/home/user/hostcwd" \
+            -w /home/user/hostcwd \
+            --entrypoint /bin/sh absolute-buildozer -c '
+              set -e
+
+              echo "===== PYTHON ====="
+              python3 --version
+
+              echo "===== PIP ====="
+              python3 -m pip --version
+
+              echo "===== BUILDOZER ====="
+              python3 -m pip show buildozer
+
+              echo "===== LEGACY-CGI ====="
+              python3 -m pip show legacy-cgi
+
+              echo "===== SETUPTOOLS ====="
+              python3 -m pip show setuptools
+
+              echo "===== CYTHON ====="
+              python3 -m pip show Cython
+
+              echo "===== ANDROID CONFIG ====="
+              grep -E "p4a.branch|android.api|android.ndk" buildozer.spec
+            '
 
       - name: Build APK with Buildozer
         run: |
@@ -40,6 +62,7 @@ jobs:
           echo "Recherche de sdkmanager..."
           find "$HOME/.buildozer/android/platform/android-sdk" \
             -name sdkmanager -type f 2>/dev/null || true
+
           echo "Contenu du dossier SDK..."
           ls -la "$HOME/.buildozer/android/platform/android-sdk" || true
 
