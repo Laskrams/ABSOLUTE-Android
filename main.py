@@ -259,7 +259,7 @@ class AbsoluteApp(App):
         self.attempts = 0
         self.finished = False
         self.attempt_label.text = f"ATTEMPTS: 0 / {self.max_attempts}"
-        self.result.text = "Protocol initialized. Make your move."
+        self.result.text = "A TOI JOUER."
         for btn in self.number_buttons:
             btn.disabled = False
             btn.background_color = (0.13, 0.09, 0.18, 1)
@@ -286,7 +286,7 @@ class AbsoluteApp(App):
         if player_won:
             self.player_wins += 1
             self.ego = max(0, self.ego - 22)
-            self.result.text = "YOU DEFEATED ABSOLUTE."
+            self.result.text = "TU AS GAGNER."
             self.say("win")
         else:
             self.ai_wins += 1
