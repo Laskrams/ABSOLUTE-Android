@@ -1,4 +1,3 @@
-
 name: Build ABSOLUTE APK
 
 on:
@@ -14,6 +13,14 @@ jobs:
 
       - name: Build patched Docker image
         run: docker build -t absolute-buildozer .
+
+      - name: Check Docker Python versions
+        run: |
+          docker run --rm absolute-buildozer sh -c '
+            python3 --version
+            pip --version
+            buildozer --version
+          '
 
       - name: Build APK with Buildozer
         run: |
@@ -42,4 +49,3 @@ jobs:
           name: absolute-debug-apk
           path: bin/*.apk
           if-no-files-found: error
-
