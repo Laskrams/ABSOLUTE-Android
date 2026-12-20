@@ -19,7 +19,7 @@ jobs:
           docker run --rm absolute-buildozer sh -c '
             python3 --version
             pip --version
-            buildozer --version
+            python3 -m pip show buildozer | grep -E "Name|Version"
           '
 
       - name: Build APK with Buildozer
