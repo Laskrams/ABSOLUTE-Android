@@ -1,7 +1,15 @@
+
 FROM ghcr.io/kivy/buildozer:latest
 
 USER root
 
+# Dépendances Python pour Python 3.14
+RUN python3 -m pip install --no-cache-dir \
+    legacy-cgi \
+    setuptools \
+    cython==0.29.34
+
+# Correction du filtrage des versions Android Build Tools
 RUN python3 - <<'PY'
 from pathlib import Path
 import buildozer.targets.android as android
@@ -20,6 +28,7 @@ if old not in source:
 path.write_text(source.replace(old, new, 1))
 PY
 
+# Préparation des licences Android
 RUN mkdir -p /opt/android-sdk/licenses && \
     printf '%s\n' \
     '8933bad161af4178b1185d1a37fbf41ea5269c55' \
@@ -28,5 +37,3 @@ RUN mkdir -p /opt/android-sdk/licenses && \
     > /opt/android-sdk/licenses/android-sdk-license
 
 USER root
-
-RUN cat /etc/passwd && id -u 1000
