@@ -167,6 +167,7 @@ class AbsoluteApp(App):
         width=lambda instance, value:
         setattr(instance, "text_size", (value - dp(8), None))
         )
+        term_col.add_widget(self.dialogue)
 
         self.ego_label = Label(
             text="NIVEAU D'EGO : 50%  /  CONFIANT",
