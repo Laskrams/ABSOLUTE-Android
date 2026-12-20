@@ -174,7 +174,7 @@ class AbsoluteApp(App):
         game_panel.add_widget(game_col)
         root.add_widget(game_panel)
 
-        footer = Label(text="DESIGNED FOR THE UNWINNABLE  //  PLAYER VS ABSOLUTE",
+        footer = Label(text="DESIGNED FOR THE UNWINNABLE  //  Joueur VS ABSOLUTE",
                        color=(0.38, 0.35, 0.44, 1), font_size="8sp",
                        size_hint_y=None, height=dp(16))
         root.add_widget(footer)
