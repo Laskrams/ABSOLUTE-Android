@@ -106,7 +106,7 @@ class AbsoluteApp(App):
         header.add_widget(title_box)
 
         self.online = Label(
-            text="[color=ff5268]● SYSTÈME EN LIGNE[/color]",
+            text="[color=ff5268]SYSTÈME EN LIGNE[/color]",
             markup=True, font_size="10sp",
             size_hint_x=None, width=dp(120)
         )
@@ -155,10 +155,18 @@ class AbsoluteApp(App):
         ))
 
         self.dialogue = Label(
-            text="", color=WHITE, font_size="15sp",
-            halign="left", valign="middle", text_size=(None, None)
+        text="",
+        color=WHITE,
+        font_size="15sp",
+        halign="left",
+        valign="middle",
+        size_hint_y=1
         )
-        term_col.add_widget(self.dialogue)
+
+        self.dialogue.bind(
+        width=lambda instance, value:
+        setattr(instance, "text_size", (value - dp(8), None))
+        )
 
         self.ego_label = Label(
             text="NIVEAU D'EGO : 50%  /  CONFIANT",
@@ -217,13 +225,13 @@ class AbsoluteApp(App):
                 self.number_buttons.append(btn)
             grid.add_widget(row)
         game_col.add_widget(grid)
-        self.attempt_label = Label(text="NOMBRE DE PARTIES: 0 / 0", color=MUTED,
+        self.attempt_label = Label(text="TENTATIVES: 0 / 0", color=MUTED,
                                    font_size="10sp", size_hint_y=None, height=dp(20))
         game_col.add_widget(self.attempt_label)
         self.result = Label(text="ATTENDS QUE TU JOUES.", color=WHITE,
                             font_size="12sp", size_hint_y=None, height=dp(25))
         game_col.add_widget(self.result)
-        self.new_btn = Button(text="REINSTIALISE LE JEU", size_hint_y=None,
+        self.new_btn = Button(text="NOUVELLE PARTIE", size_hint_y=None,
                               height=dp(44), background_normal="",
                               background_color=RED, color=WHITE, bold=True)
         self.new_btn.bind(on_release=self.new_game)
@@ -259,7 +267,7 @@ class AbsoluteApp(App):
         self.attempts = 0
         self.finished = False
         self.attempt_label.text = f"ATTEMPTS: 0 / {self.max_attempts}"
-        self.result.text = "A TOI JOUER."
+        self.result.text = "A TOI DE JOUER."
         for btn in self.number_buttons:
             btn.disabled = False
             btn.background_color = (0.13, 0.09, 0.18, 1)
@@ -269,7 +277,7 @@ class AbsoluteApp(App):
         if self.finished:
             return
         self.attempts += 1
-        self.attempt_label.text = f"ATTEMPTS: {self.attempts} / {self.max_attempts}"
+        self.attempt_label.text = f"Nombres de parties: {self.attempts} / {self.max_attempts}"
 
         if number == self.secret:
             self.finish(True)
@@ -301,7 +309,7 @@ class AbsoluteApp(App):
         self.stat_labels[2].text = f"{self.games:02d}"
         level = ("ÉBRANLÉ" if self.ego < 25 else "CONFIANT" if self.ego < 60
                  else "ARROGANT" if self.ego < 85 else "ABSOLU")
-        self.ego_label.text = f"nIVEAU D'EGO: {self.ego}%  /  {level}"
+        self.ego_label.text = f"NIVEAU D'EGO: {self.ego}%  /  {level}"
 
 
 if __name__ == "__main__":
