@@ -217,13 +217,13 @@ class AbsoluteApp(App):
                 self.number_buttons.append(btn)
             grid.add_widget(row)
         game_col.add_widget(grid)
-        self.attempt_label = Label(text="ATTEMPTS: 0 / 0", color=MUTED,
+        self.attempt_label = Label(text="NOMBRE DE PARTIES: 0 / 0", color=MUTED,
                                    font_size="10sp", size_hint_y=None, height=dp(20))
         game_col.add_widget(self.attempt_label)
-        self.result = Label(text="Awaiting your first move.", color=WHITE,
+        self.result = Label(text="ATTENDS QUE TU JOUES.", color=WHITE,
                             font_size="12sp", size_hint_y=None, height=dp(25))
         game_col.add_widget(self.result)
-        self.new_btn = Button(text="INITIALIZE NEW GAME", size_hint_y=None,
+        self.new_btn = Button(text="REINSTIALISE LE JEU", size_hint_y=None,
                               height=dp(44), background_normal="",
                               background_color=RED, color=WHITE, bold=True)
         self.new_btn.bind(on_release=self.new_game)
@@ -231,7 +231,7 @@ class AbsoluteApp(App):
         game_panel.add_widget(game_col)
         root.add_widget(game_panel)
 
-        footer = Label(text="DESIGNED FOR THE UNWINNABLE  //  Joueur VS ABSOLUTE",
+        footer = Label(text="UNWINNABLE  //  Joueur VS ABSOLUTE",
                        color=(0.38, 0.35, 0.44, 1), font_size="8sp",
                        size_hint_y=None, height=dp(16))
         root.add_widget(footer)
@@ -301,7 +301,7 @@ class AbsoluteApp(App):
         self.stat_labels[2].text = f"{self.games:02d}"
         level = ("ÉBRANLÉ" if self.ego < 25 else "CONFIANT" if self.ego < 60
                  else "ARROGANT" if self.ego < 85 else "ABSOLU")
-        self.ego_label.text = f"EGO LEVEL: {self.ego}%  /  {level}"
+        self.ego_label.text = f"nIVEAU D'EGO: {self.ego}%  /  {level}"
 
 
 if __name__ == "__main__":
