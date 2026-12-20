@@ -17,6 +17,7 @@ PURPLE = (0.62, 0.28, 1.0, 1)
 WHITE = (0.96, 0.94, 1.0, 1)
 MUTED = (0.62, 0.59, 0.69, 1)
 
+
 DIALOGUES = {
     "intro": [
         "Un adversaire ? Très bien. J'avais besoin d'une distraction.",
@@ -25,11 +26,11 @@ DIALOGUES = {
     ],
     "wrong": [
         "Non. Même le hasard semble avoir des exigences.",
-        "Une tentative de plus. Ton optimisme est presque admirable.",
+        "Encore une tentative. Ton optimisme est admirable.",
         "Je vais attendre. L'échec prend parfois son temps."
     ],
     "near": [
-        "Une coïncidence. Ne la confonds pas avec du talent.",
+        "Une coïncidence. Ne confonds pas cela avec du talent.",
         "Tu te rapproches. Cela ne change rien à ma confiance."
     ],
     "win": [
@@ -43,6 +44,7 @@ DIALOGUES = {
         "Merci pour cette démonstration. Elle était instructive."
     ]
 }
+
 
 class CoreWidget(Widget):
     def __init__(self, **kwargs):
@@ -75,6 +77,7 @@ class CoreWidget(Widget):
                 Ellipse(pos=(px-dp(2), py-dp(2)), size=(dp(4), dp(4)))
 
 
+
 class AbsoluteApp(App):
     def build(self):
         Window.clearcolor = BG
@@ -90,19 +93,30 @@ class AbsoluteApp(App):
         root = BoxLayout(orientation="vertical", padding=dp(16), spacing=dp(10))
         header = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(54))
         title_box = BoxLayout(orientation="vertical", spacing=0)
-        title_box.add_widget(Label(text="[b]ABSOLUTE[/b]", markup=True, color=WHITE,
-                                   font_size="24sp", halign="left", valign="middle"))
-        title_box.add_widget(Label(text="THE UNWINNABLE GAME  /  AI CORE",
-                                   color=MUTED, font_size="9sp", halign="left"))
+
+        title_box.add_widget(Label(
+            text="[b]ABSOLUTE[/b]", markup=True, color=WHITE,
+            font_size="24sp", halign="left", valign="middle"
+        ))
+        title_box.add_widget(Label(
+            text="LE JEU IMPOSSIBLE  /  NOYAU IA",
+            color=MUTED, font_size="9sp", halign="left"
+        ))
+
         header.add_widget(title_box)
-        self.online = Label(text="[color=ff5268]● SYSTEM ONLINE[/color]", markup=True,
-                            font_size="10sp", size_hint_x=None, width=dp(120))
+
+        self.online = Label(
+            text="[color=ff5268]● SYSTÈME EN LIGNE[/color]",
+            markup=True, font_size="10sp",
+            size_hint_x=None, width=dp(120)
+        )
         header.add_widget(self.online)
         root.add_widget(header)
 
         stats = BoxLayout(size_hint_y=None, height=dp(68), spacing=dp(7))
         self.stat_labels = []
-        for caption in ("PLAYER", "ABSOLUTE", "GAMES"):
+
+        for caption in ("JOUEUR", "ABSOLUTE", "PARTIES"):
             card = self.panel()
             col = BoxLayout(orientation="vertical", padding=dp(7), spacing=0)
             col.add_widget(Label(text=caption, color=MUTED, font_size="9sp"))
@@ -111,50 +125,93 @@ class AbsoluteApp(App):
             card.add_widget(col)
             stats.add_widget(card)
             self.stat_labels.append(value)
+
         root.add_widget(stats)
 
         core_panel = self.panel()
         core_col = BoxLayout(orientation="vertical", padding=dp(8), spacing=dp(1))
-        core_col.add_widget(Label(text="[color=aa55ff]N E U R A L   C O R E[/color]",
-                                  markup=True, color=PURPLE, font_size="10sp",
-                                  size_hint_y=None, height=dp(20)))
+
+        core_col.add_widget(Label(
+            text="[color=aa55ff]N O Y A U   N E U R O N A L[/color]",
+            markup=True, color=PURPLE, font_size="10sp",
+            size_hint_y=None, height=dp(20)
+        ))
         core_col.add_widget(CoreWidget(size_hint_y=1))
-        core_col.add_widget(Label(text="ABSOLUTE // ACTIVE", color=MUTED, font_size="9sp",
-                                  size_hint_y=None, height=dp(18)))
+        core_col.add_widget(Label(
+            text="ABSOLUTE // ACTIF", color=MUTED, font_size="9sp",
+            size_hint_y=None, height=dp(18)
+        ))
+
         core_panel.add_widget(core_col)
         root.add_widget(core_panel)
 
         terminal = self.panel()
         term_col = BoxLayout(orientation="vertical", padding=dp(12), spacing=dp(5))
-        term_col.add_widget(Label(text="[color=ff334f]AI TERMINAL[/color]", markup=True,
-                                  color=RED, bold=True, font_size="10sp",
-                                  size_hint_y=None, height=dp(20)))
-        self.dialogue = Label(text="", color=WHITE, font_size="15sp",
-                              halign="left", valign="middle", text_size=(None, None))
+
+        term_col.add_widget(Label(
+            text="[color=ff334f]TERMINAL IA[/color]", markup=True,
+            color=RED, bold=True, font_size="10sp",
+            size_hint_y=None, height=dp(20)
+        ))
+
+        self.dialogue = Label(
+            text="", color=WHITE, font_size="15sp",
+            halign="left", valign="middle", text_size=(None, None)
+        )
         term_col.add_widget(self.dialogue)
-        self.ego_label = Label(text="EGO LEVEL: 50%  /  CONFIANT",
-                               color=PURPLE, font_size="10sp",
-                               size_hint_y=None, height=dp(22))
+
+        self.ego_label = Label(
+            text="NIVEAU D'EGO : 50%  /  CONFIANT",
+            color=PURPLE, font_size="10sp",
+            size_hint_y=None, height=dp(22)
+        )
         term_col.add_widget(self.ego_label)
+
         terminal.add_widget(term_col)
         root.add_widget(terminal)
 
         game_panel = self.panel()
         game_col = BoxLayout(orientation="vertical", padding=dp(12), spacing=dp(7))
-        game_col.add_widget(Label(text="[b]CHALLENGE PROTOCOL[/b]", markup=True,
-                                  color=RED, font_size="11sp",
-                                  size_hint_y=None, height=dp(22)))
-        game_col.add_widget(Label(text="Find the hidden number (1–10)",
-                                  color=WHITE, font_size="16sp",
-                                  size_hint_y=None, height=dp(26)))
-        grid = BoxLayout(orientation="vertical", spacing=dp(5))
+
+        game_col.add_widget(Label(
+            text="[b]PROTOCOLE DE DÉFI[/b]", markup=True,
+            color=RED, font_size="11sp",
+            size_hint_y=None, height=dp(22)
+        ))
+
+        game_col.add_widget(Label(
+            text="Trouve le nombre mystère (1–10)",
+            color=WHITE, font_size="16sp",
+            size_hint_y=None, height=dp(26)
+        ))
+
+        grid = BoxLayout(
+            orientation="vertical",
+            spacing=dp(12),
+            size_hint_y=None,
+            height=dp(108)
+        )
+
+        
         self.number_buttons = []
         for row_numbers in (range(1, 6), range(6, 11)):
-            row = BoxLayout(spacing=dp(5))
+            row = BoxLayout(
+            spacing=dp(12),
+            size_hint_y=None,
+            height=dp(48)
+            )
+            
             for number in row_numbers:
-                btn = Button(text=str(number), background_normal="",
-                             background_color=(0.13, 0.09, 0.18, 1),
-                             color=WHITE, font_size="17sp")
+                btn = Button(
+                text=str(number),
+                background_normal="",
+                background_color=(0.13, 0.09, 0.18, 1),
+                color=WHITE,
+                font_size="19sp",
+                size_hint_x=1,
+                padding=(dp(8), dp(8))
+                )
+                
                 btn.bind(on_release=lambda instance, n=number: self.guess(n))
                 row.add_widget(btn)
                 self.number_buttons.append(btn)
@@ -219,9 +276,9 @@ class AbsoluteApp(App):
         elif self.attempts >= self.max_attempts:
             self.finish(False)
         else:
-            direction = "Higher." if number < self.secret else "Lower."
-            self.result.text = f"{number} is incorrect. {direction}"
-            self.say("near" if self.max_attempts - self.attempts <= 2 else "wrong")
+            direction = "Plus grand." if number < self.secret else "Plus petit."
+            self.result.text = f"{number} est incorrect. {direction}"
+
 
     def finish(self, player_won):
         self.finished = True
@@ -234,7 +291,7 @@ class AbsoluteApp(App):
         else:
             self.ai_wins += 1
             self.ego = min(100, self.ego + 12)
-            self.result.text = f"ABSOLUTE WINS. The number was {self.secret}."
+            self.result.text = f"ABSOLUTE GAGNE. Le nombre était {self.secret}."
             self.say("loss")
 
         for btn in self.number_buttons:
